@@ -28,7 +28,7 @@ permalink: /
         <g class="hero-trace-points"><circle cx="284" cy="99" r="2.5"/><circle cx="355" cy="91" r="2.5"/><circle cx="423" cy="57" r="2.5"/><circle cx="490" cy="39" r="2.5"/></g>
       </svg>
       <div class="experiment-caption"><span>Current research</span><span>Thesis / In progress</span></div>
-      <a class="hero-preview-media" data-video-hover href="{{ '/projects/coded-aperture-thesis/' | relative_url }}#project-demo" aria-label="Watch ongoing thesis preview">
+      <a class="hero-preview-media" data-video-hover href="{{ '/assets/video/thesis-preview.mp4' | relative_url }}" aria-label="Watch ongoing thesis video at full size">
         <img src="{{ '/assets/projects/posters/thesis-preview.webp' | relative_url }}" alt="Video still from ongoing thesis work" width="960" height="540" fetchpriority="high">
         <video class="card-preview-video" data-card-video data-video-src="{{ '/assets/video/thesis-preview.mp4' | relative_url }}" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" hidden></video>
         <span class="preview-cue" data-preview-cue aria-hidden="true" hidden><span>▶</span> Preview</span>
@@ -36,7 +36,7 @@ permalink: /
       <figcaption>
         <span>Ongoing thesis work</span>
         <button type="button" class="card-preview-toggle" data-video-toggle aria-pressed="false" aria-label="Play preview: Ongoing thesis work" hidden>Play preview</button>
-        <a href="{{ '/projects/coded-aperture-thesis/' | relative_url }}#project-demo">Watch preview <span aria-hidden="true">↗</span></a>
+        <a href="{{ '/assets/video/thesis-preview.mp4' | relative_url }}">View full size <span aria-hidden="true">↗</span></a>
       </figcaption>
       <p class="preview-caption">Work in progress · Unpublished</p>
     </figure>
