@@ -6,6 +6,12 @@ description: Course reports, technical write-ups, and validation records from th
 nav: false
 ---
 
+## Publications
+
+- IRIS (under review in RSS)
+
+## Reports
+
 | Type                    | Document                                                                                                                                           | Context                                                                               |
 | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
 | Course report           | [Deep Visual-Inertial Odometry](https://github.com/Shakthi-Bala/Deep_vio/blob/main/cv_p4ph2.pdf)                                                   | WPI RBE 549, Spring 2026; team with Aditya Patwardhan and Bradley Kohler              |
