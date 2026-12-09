@@ -105,12 +105,12 @@ test("mouse hover plays a preview and leaving restores the still", async ({ page
 test("navigation and contact links contain only ready sections", async ({ page, baseURL }) => {
   await page.goto(projectPath(baseURL));
   const nav = page.locator("#navbar a.nav-link");
-  await expect(nav).toHaveText(["Home", "Projects (current)", "Writing", "Photography", "About"]);
+  await expect(nav).toHaveText(["Home", "Projects (current)", "Writing", "Photography", "About", "Publications"]);
   await expect(page.locator('footer a[href="mailto:shakthibala2004@gmail.com"]')).toHaveCount(1);
   await expect(page.locator('footer a[href="https://www.linkedin.com/in/shakthi-bala/"]')).toHaveCount(1);
 });
 
-test("Home navigation opens the current project and writing pages", async ({ page, baseURL }) => {
+test("navbar opens Projects, Writing, and Publications", async ({ page, baseURL }) => {
   await page.route("**/*", (route) => {
     const local = new URL(route.request().url()).origin === new URL(baseURL).origin;
     return local ? route.continue() : route.abort();
@@ -130,7 +130,17 @@ test("Home navigation opens the current project and writing pages", async ({ pag
     .filter({ hasText: /^Writing\s*$/ })
     .click();
   await expect(page).toHaveURL(/\/writing\/$/);
-  await expect(page.locator("#navbar a.nav-link")).toHaveText(["Home", "Projects", "Writing (current)", "Photography", "About"]);
+  const nav = page.locator("#navbar a.nav-link");
+  await expect(nav).toHaveText(["Home", "Projects", "Writing (current)", "Photography", "About", "Publications"]);
+  await page.waitForLoadState("load");
+  if (await toggle.isVisible()) await toggle.click();
+  await nav.filter({ hasText: /^Publications\s*$/ }).click();
+  await expect(page).toHaveURL(/\/publications\/$/);
+  await expect(page.getByRole("heading", { name: "Publications", level: 1 })).toBeVisible();
+  await expect(nav.filter({ hasText: "Publications" })).toHaveText("Publications (current)");
+  await expect(page.getByText("IRIS (under review in RSS)", { exact: true })).toBeVisible();
+  await expect(page.getByRole("link", { name: /IRIS/ })).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "Reports", exact: true })).toBeVisible();
 });
 
 test("brand palette remains readable and fits the viewport", async ({ page, baseURL }) => {

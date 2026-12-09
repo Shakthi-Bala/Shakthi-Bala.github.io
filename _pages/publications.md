@@ -1,12 +1,11 @@
 ---
 layout: page
 permalink: /publications/
-title: reports
-description: Course reports, technical write-ups, and validation records from the projects on this site.
-nav: false
+title: Publications
+description: Research publications, course reports, and technical write-ups.
+nav: true
+nav_order: 5
 ---
-
-## Publications
 
 - IRIS (under review in RSS)
 
