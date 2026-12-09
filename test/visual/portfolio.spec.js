@@ -138,7 +138,11 @@ test("navbar opens Projects, Writing, and Publications", async ({ page, baseURL 
   await expect(page).toHaveURL(/\/publications\/$/);
   await expect(page.getByRole("heading", { name: "Publications", level: 1 })).toBeVisible();
   await expect(nav.filter({ hasText: "Publications" })).toHaveText("Publications (current)");
-  await expect(page.getByText("IRIS (under review in RSS)", { exact: true })).toBeVisible();
+  const citation = page.locator("article p").filter({ hasText: "IRIS:" });
+  await expect(citation).toHaveText(
+    "S. B. Shakthibala*, D. Singh*, N. J. Sanket. IRIS: Tightly Coupled Optical-Neural Design for Monocular Depth Estimation (under review in RSS)"
+  );
+  await expect(page.getByText("*Equal contribution.", { exact: true })).toBeVisible();
   await expect(page.getByRole("link", { name: /IRIS/ })).toHaveCount(0);
   await expect(page.getByRole("heading", { name: "Reports", exact: true })).toBeVisible();
 });

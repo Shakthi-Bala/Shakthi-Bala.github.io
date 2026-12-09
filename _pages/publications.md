@@ -7,7 +7,9 @@ nav: true
 nav_order: 5
 ---
 
-- IRIS (under review in RSS)
+S. B. Shakthibala\*, D. Singh\*, N. J. Sanket. _IRIS: Tightly Coupled Optical-Neural Design for Monocular Depth Estimation_ (under review in RSS)
+
+\*Equal contribution.
 
 ## Reports
 
