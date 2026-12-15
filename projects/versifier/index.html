@@ -43,7 +43,7 @@ ninja.data = [{
     },
   },{id: "nav-projects",
           title: "Projects",
-          description: "Selected projects in robot perception, state estimation, world models, robot learning, and research software, with a browsable collection of all work.",
+          description: "Selected projects in robot perception, state estimation, world models, robot learning, and multi-robot coordination, with a browsable collection of all work.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/work/";
@@ -205,6 +205,11 @@ ninja.data = [{
           description: "Python to C++17: 3.1× faster deterministic replay, two estimation back ends, and zero failures across 11 EuRoC sequences.",
           section: "Projects",handler: () => {
               window.location.href = "/projects/stereo-vio/";
+            },},{id: "projects-decentralized-50-drone-show",
+          title: 'Decentralized 50-Drone Show',
+          description: "Fifty simulated drones fly eight 3D formations with no central controller: onboard 3D ORCA collision avoidance, plus decentralized auctions and CBBA to decide which drone takes which slot.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/swarm-drone-show/";
             },},{id: "projects-ur16e-vision-moveit-amp-gripper-integration",
           title: 'UR16e Vision, MoveIt &amp;amp; Gripper Integration',
           description: "A ROS 1 manipulation integration connecting object-location interfaces, pick/place action goals, MoveIt execution, and a service-driven gripper.",
