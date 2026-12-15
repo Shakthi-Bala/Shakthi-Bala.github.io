@@ -43,6 +43,27 @@ permalink: /
 
   </section>
 
+  <section class="home-flight" aria-labelledby="home-flight-title">
+    <div class="home-flight-text">
+      <p class="edition-label"><span class="edition-dot" aria-hidden="true"></span> Flight test / PeAR Lab</p>
+      <h2 id="home-flight-title">A 148&nbsp;g flapping-wing drone, flying in the dark.</h2>
+      <p>I designed its 24&nbsp;g thermal&ndash;ultrasound sensing package for flight in smoke, snow and darkness, and the fusion depth model that runs onboard at 18&nbsp;Hz on a Raspberry Pi Zero&nbsp;2W.</p>
+      <a class="text-action" href="{{ '/about/' | relative_url }}#experience-pear-lab">PeAR Lab research <span aria-hidden="true">↗</span></a>
+    </div>
+    <figure class="home-flight-media">
+      <video data-flight-video autoplay muted loop playsinline preload="metadata" width="1280" height="720" poster="{{ '/assets/projects/posters/flapper-flight.webp' | relative_url }}" aria-label="Flapping-wing drone taking off and flying across a dark lab">
+        <source src="{{ '/assets/video/flapper-flight.webm' | relative_url }}" type="video/webm">
+        <source src="{{ '/assets/video/flapper-flight.mp4' | relative_url }}" type="video/mp4">
+      </video>
+      <figcaption><span>Lab flight test · Work in progress</span><a href="{{ '/assets/video/flapper-flight.mp4' | relative_url }}">View full size <span aria-hidden="true">↗</span></a></figcaption>
+    </figure>
+  </section>
+  <script>
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.querySelectorAll("[data-flight-video]").forEach(function (v) { v.removeAttribute("autoplay"); v.pause(); v.controls = true; });
+    }
+  </script>
+
   <section class="home-work" aria-labelledby="selected-work">
     <div class="editorial-section-heading"><h2 id="selected-work">Selected work<span class="section-count"> / 06</span></h2><a href="{{ '/work/' | relative_url }}">All projects <span aria-hidden="true">↗</span></a></div>
     <div class="home-work-grid">
