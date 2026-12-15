@@ -14,7 +14,7 @@ media_width: 800
 media_height: 343
 portfolio: true
 topics: [learning, manipulation]
-featured_order: 3
+featured_order: 4
 featured_area: Robot learning & manipulation
 card_stack: "PyTorch · MuJoCo · Flow matching · PPO"
 featured_summary: Action-chunking policies transferred from 2D demonstrations to a simulated UR5e, with paired fine-tuning evaluations.

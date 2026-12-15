@@ -5,7 +5,7 @@ description: A Python CLI that connects research plans, independent reviews, and
 img: assets/projects/devresearchflow-repository-workflow.gif
 importance: 2
 category: Research & Developer Tools
-featured: true
+featured: false
 demo_anchor: project-demo
 github: https://github.com/Shakthi-Bala/DevResearchFlow/tree/dev
 skills: Python · CLI Design · JSON Schema · Git · CI · Provenance
@@ -15,7 +15,6 @@ media_width: 1200
 media_height: 744
 portfolio: true
 topics: [research-tools]
-featured_order: 6
 featured_area: Research software & reproducibility
 card_stack: "Python · JSON Schema · Git · CI"
 featured_summary: A Python CLI connecting reviewed research plans, verified inputs, and captured execution evidence.

@@ -2,7 +2,7 @@
 layout: default
 title: Projects
 permalink: /work/
-description: Selected projects in robot perception, state estimation, world models, robot learning, and research software, with a browsable collection of all work.
+description: Selected projects in robot perception, state estimation, world models, robot learning, and multi-robot coordination, with a browsable collection of all work.
 nav: true
 nav_order: 1
 ---
@@ -13,7 +13,7 @@ nav_order: 1
 {% assign portfolio_projects = site.projects | where: "portfolio", true | sort: "importance" %}
 
 <div class="projects portfolio-projects" data-project-portfolio>
-  <header class="editorial-page-heading"><p class="edition-label">Selected projects / Full collection</p><h1>Selected <em>work.</em></h1><div class="work-page-deck"><p>Six projects in perception, estimation, robot learning, and research software. Each one includes the implementation, evaluation, and what I learned.</p><a class="text-action" href="#all-projects">Browse all {{ portfolio_projects.size }} projects <span aria-hidden="true">↓</span></a></div></header>
+  <header class="editorial-page-heading"><p class="edition-label">Selected projects / Full collection</p><h1>Selected <em>work.</em></h1><div class="work-page-deck"><p>Six projects in perception, estimation, robot learning, and multi-robot coordination. Each one includes the implementation, evaluation, and what I learned.</p><a class="text-action" href="#all-projects">Browse all {{ portfolio_projects.size }} projects <span aria-hidden="true">↓</span></a></div></header>
 
   <section class="portfolio-featured" aria-labelledby="selected-projects">
     <div class="portfolio-section-heading">

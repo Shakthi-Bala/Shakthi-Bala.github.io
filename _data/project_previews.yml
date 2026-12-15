@@ -68,3 +68,10 @@ stereo-vio:
   width: 404
 vizflyt-perception:
   poster: /assets/projects/posters/vizflyt-perception.webp
+swarm-drone-show:
+  video: /assets/video/previews/swarm-drone-show.mp4
+  alt: Fifty drones with colored LEDs flying formations, rendered in Blender from a logged decentralized CBBA run.
+  height: 360
+  label: Blender render · logged 50-drone CBBA run
+  poster: /assets/projects/covers/swarm-drone-show.webp
+  width: 640

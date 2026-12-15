@@ -14,7 +14,7 @@ media_width: 800
 media_height: 600
 portfolio: true
 topics: [perception, learning]
-featured_order: 4
+featured_order: 5
 featured_area: Learned state estimation
 card_stack: "PyTorch · ResNet-18 · LSTM · FiLM"
 featured_summary: Vision-only, inertial, and fused motion estimators compared through prediction loss and integrated trajectory error.

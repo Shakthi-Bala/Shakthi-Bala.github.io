@@ -14,7 +14,7 @@ media_width: 480
 media_height: 360
 portfolio: true
 topics: [perception]
-featured_order: 5
+featured_order: 6
 featured_area: Perception & navigation
 card_stack: "Python · RAFT · OpenCV"
 featured_summary: Threaded optical-flow perception runs alongside waypoint motion.

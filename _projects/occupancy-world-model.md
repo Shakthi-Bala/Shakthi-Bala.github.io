@@ -14,7 +14,7 @@ media_width: 816
 media_height: 541
 portfolio: true
 topics: [perception, learning]
-featured_order: 2
+featured_order: 3
 featured_area: World models & scene forecasting
 card_stack: "Python · PyTorch · SE(2) geometry"
 featured_summary: Geometry-aware occupancy forecasting with trajectory-conditioned predictions and inspectable planning evaluations.
