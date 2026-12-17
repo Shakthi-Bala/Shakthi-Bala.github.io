@@ -17,8 +17,9 @@ featured_order: 4
 featured_area: Vision & humanoid learning
 featured_summary: Reconstruct a bicycle kick from one broadcast camera, retarget it to Unitree G1, and train the motion with PPO.
 card_stack: "GVHMR · GMR · PPO · MuJoCo Warp"
-card_result: "The learned kick scored in 87.1% of 256 simulated trials."
-card_conditions: "Single-kick benchmark; the final policy scored on 48% of recorded crosses in a separate test. No hardware trials."
+card_result: "87.1% goals on single kicks; 48% on recorded crosses in a separate test."
+card_scope: 256 single-kick trials in MuJoCo; separate test on crosses from the preceding policy.
+card_caveat: Simulation only; no hardware trials.
 demo_anchor: project-demo
 ---
 

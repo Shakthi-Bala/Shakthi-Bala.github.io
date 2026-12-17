@@ -46,7 +46,11 @@ permalink: /
         <div class="work-index"><span>{{ forloop.index | prepend: '0' }} / {{ project.featured_area }}</span><span aria-hidden="true">↗</span></div>
         <h3><a href="{{ project.url | relative_url }}">{{ project.title }}</a></h3>
         <p>{{ project.featured_summary }}</p>
-        <div class="home-work-evidence"><p class="home-work-outcome">{{ project.card_result | escape }}</p><p class="home-work-conditions">{{ project.card_conditions | escape }}</p></div>
+        <dl class="project-card-evidence">
+          <div class="project-card-result"><dt>Result</dt><dd>{{ project.card_result | default: project.highlight | escape }}</dd></div>
+          {% if project.card_scope %}<div><dt>Scope</dt><dd>{{ project.card_scope | escape }}</dd></div>{% endif %}
+          {% if project.card_caveat %}<div><dt>Caveat</dt><dd>{{ project.card_caveat | escape }}</dd></div>{% endif %}
+        </dl>
         <p class="card-tech-stack">{{ project.card_stack | escape }}</p>
         <div class="card-code-links"><a href="{{ project.url | relative_url }}">Write-up <span aria-hidden="true">↗</span><span class="sr-only">: {{ project.title }}</span></a><a href="{{ project.github }}" target="_blank" rel="noopener noreferrer">Code <span aria-hidden="true">↗</span><span class="sr-only">: {{ project.title }}</span></a>{% if project.demo_anchor %}<a href="{{ project.url | relative_url }}#{{ project.demo_anchor }}">Demo <span aria-hidden="true">↗</span><span class="sr-only">: {{ project.title }}</span></a>{% endif %}</div>
       </article>

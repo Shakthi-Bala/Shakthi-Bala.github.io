@@ -19,7 +19,8 @@ featured_area: Visual-inertial estimation
 card_stack: "C++17 · ROS 2 · Eigen · Ceres"
 featured_summary: C++17 estimation with two back ends, numerical parity checks, and ROS 2 integration.
 card_result: "0.156 m mean trajectory error across all 11 EuRoC sequences."
-card_conditions: "SE3 alignment, loop closure disabled; evaluated with fixed cross-sequence estimator parameters."
+card_scope: Sliding-window estimator, SE(3) alignment, loop closure off.
+card_caveat: Settings selected on the same EuRoC sequences.
 ---
 
 Stereo visual-inertial odometry in Python and C++17, evaluated on EuRoC and TUM-VI.

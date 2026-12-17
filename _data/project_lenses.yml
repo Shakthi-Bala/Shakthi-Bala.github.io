@@ -1,0 +1,14 @@
+- id: vio-mav
+  label: VIO & aerial robotics
+  summary: Stereo VIO benchmarks, low-light sensing hardware, and navigation for small drones.
+  projects: [stereo-vio, coded-aperture-thesis, deep-vio, gap-navigation, aerial-window-navigation, vizflyt-perception]
+  evidence_label: Watch the lab flight
+  evidence_url: /#home-flight-title
+- id: world-models-rl
+  label: World models & RL
+  summary: 4D occupancy forecasting, humanoid learning from video, and policy evaluation.
+  projects: [occupancy-world-model, rovesciata, residual-sac, imitation-learning, okami-rl, policy-gradient-lab]
+- id: robotics-software
+  label: Robotics software & systems
+  summary: C++/ROS 2 estimation, decentralized multi-robot planning, and tested research tooling.
+  projects: [stereo-vio, swarm-drone-show, devresearchflow, ur16e-vision-gripper, rgmc-simsort]

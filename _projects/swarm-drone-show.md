@@ -18,8 +18,9 @@ featured_order: 2
 featured_area: Multi-robot coordination
 card_stack: "C++ · Buzz · ARGoS · Blender"
 featured_summary: Onboard 3D ORCA collision avoidance plus five decentralized slot-assignment strategies, measured against the optimal assignment.
-card_result: "CBBA: 100% formation completion at 1.06× the optimal distance; ORCA cut collisions from 370 to 1."
-card_conditions: "ARGoS simulation, 50 drones, 8 formations, one seeded run per method; optimum from the centralized Hungarian method."
+card_result: "CBBA filled every slot at 1.06× optimal distance; in a separate comparison, ORCA cut collisions from 370 to 1."
+card_scope: ARGoS simulation, 50 drones, 8 formations; centralized Hungarian reference.
+card_caveat: One seeded run per method in this comparison.
 demo_anchor: project-demo
 ---
 

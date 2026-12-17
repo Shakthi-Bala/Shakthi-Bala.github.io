@@ -19,7 +19,8 @@ featured_area: Perception & navigation
 card_stack: "Python · RAFT · OpenCV"
 featured_summary: Threaded optical-flow perception runs alongside waypoint motion.
 card_result: "Demonstrated passage through an irregular opening."
-card_conditions: "Demonstrated in a continuous 34-second rendered sequence, with RGB and flow views."
+card_scope: One continuous 34-second rendered run with RGB and optical flow.
+card_caveat: No hardware flight or success rate across unseen gaps.
 ---
 
 A rendered navigation pipeline using optical flow to locate candidate openings.

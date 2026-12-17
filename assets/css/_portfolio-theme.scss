@@ -303,6 +303,9 @@ body > .container[role="main"] {
   margin-bottom: 10px;
   color: var(--global-theme-color);
 }
+#home-flight-title {
+  scroll-margin-top: 110px;
+}
 .home-flight h2,
 .home-thesis h2 {
   margin: 0 0 16px;
@@ -1401,24 +1404,44 @@ ninja-keys {
   }
 }
 
-.home-work-evidence {
+.project-card-evidence {
+  display: grid;
+  gap: 5px;
+  margin: 0 0 14px;
+  padding-left: 12px;
+  border-left: 2px solid var(--brand-amethyst);
+}
+.home-work-item .project-card-evidence {
   margin-top: 20px;
-  padding-left: 14px;
-  border-left: 1px solid var(--brand-amethyst);
   max-width: 56ch;
 }
-.home-work-outcome {
-  color: var(--brand-amethyst-text);
-  font-size: 15px;
-  font-weight: 500;
-  line-height: 1.6;
-  margin: 0 0 8px;
+.project-card-evidence > div {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: 8px;
 }
-.home-work-conditions {
+.project-card-evidence dt {
+  font:
+    600 11px/1.6 ui-monospace,
+    "SFMono-Regular",
+    Consolas,
+    monospace;
+  color: var(--brand-heading);
+}
+.project-card-evidence dd {
+  margin: 0;
   color: var(--global-text-color-light);
   font-size: 12px;
-  line-height: 1.8;
-  margin: 0;
+  line-height: 1.55;
+}
+.project-card-result dt,
+.project-card-result dd {
+  color: var(--brand-amethyst-text);
+}
+.project-card-result dd {
+  font-size: 14px;
+  font-weight: 600;
 }
 
 .career-availability {

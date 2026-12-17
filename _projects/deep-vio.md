@@ -19,7 +19,8 @@ featured_area: Learned state estimation
 card_stack: "PyTorch · ResNet-18 · LSTM · FiLM"
 featured_summary: An audit of repeated flight paths led to a new synthetic dataset and a fresh comparison of vision-only, inertial, and fused odometry.
 card_result: "On unseen linear flights, camera + IMU averaged 6.8 m trajectory error vs. 14.7 m for camera only."
-card_conditions: "Synthetic v3 benchmark, 8 held-out linear flights, one training seed."
+card_scope: Synthetic v3 benchmark; 8 held-out linear flights.
+card_caveat: One training seed; no real-flight validation.
 demo_anchor: project-demo
 ---
 

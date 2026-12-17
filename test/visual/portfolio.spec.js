@@ -15,6 +15,60 @@ test("selected work contains exactly the six chosen projects", async ({ page, ba
   await expect(page.locator("#library-okami-rl")).toBeVisible();
 });
 
+test("project lenses show curated results and compose with library filters", async ({ page, baseURL }) => {
+  await page.goto(projectPath(baseURL));
+  const lenses = page.getByRole("navigation", { name: "Browse by interest" });
+  const visible = page.locator("[data-project-card]:visible");
+  const vio = lenses.getByRole("link", { name: /^VIO & aerial robotics/ });
+  await vio.focus();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/\?lens=vio-mav#all-projects$/);
+  await expect(vio).toHaveAttribute("aria-current", "true");
+  await expect(page.getByRole("heading", { name: "All projects", exact: true })).toBeFocused();
+  await expect(visible).toHaveCount(6);
+  await expect(page.locator("#library-stereo-vio")).toBeVisible();
+  const flight = lenses.getByRole("link", { name: /Watch the lab flight/ });
+  await expect(flight).toHaveAttribute("href", /\/#home-flight-title$/);
+
+  await lenses.getByRole("link", { name: /^World models & RL/ }).click();
+  await expect(visible).toHaveCount(6);
+  await expect(page.locator("#library-occupancy-world-model")).toBeVisible();
+  const topics = page.getByRole("group", { name: "Filter projects by topic" });
+  await topics.getByRole("button", { name: "Manipulation", exact: true }).click();
+  await expect(visible).toHaveCount(2);
+  await page.getByRole("searchbox").fill("residual sac");
+  await expect(visible).toHaveCount(1);
+  await expect(visible.locator("h3")).toContainText("Residual SAC");
+
+  await lenses.getByRole("link", { name: /^Robotics software & systems/ }).click();
+  await expect(visible).toHaveCount(5);
+  await expect(page.locator("#library-devresearchflow")).toBeVisible();
+  await page.reload();
+  await expect(visible).toHaveCount(5);
+  await page.getByRole("button", { name: "Clear lens", exact: true }).click();
+  await expect(visible).toHaveCount(libraryCount);
+  await expect(page).not.toHaveURL(/\?lens=/);
+  await page.goBack();
+  await expect(visible).toHaveCount(5);
+  await page.getByRole("searchbox").fill("unmatchable phrase");
+  await expect(page.getByText("No projects match this lens and the current filters.")).toBeVisible();
+  await page.getByRole("button", { name: "Show all projects", exact: true }).click();
+  await expect(visible).toHaveCount(libraryCount);
+});
+
+test("featured metrics separate results, scope, and caveats on home and Projects", async ({ page, baseURL }) => {
+  for (const route of ["/", "/work/"]) {
+    await page.goto(`${baseURL.replace(/\/$/, "")}${route}`, { waitUntil: "domcontentloaded" });
+    const evidence = page.locator(".project-card-evidence");
+    await expect(evidence).toHaveCount(6);
+    for (const card of await evidence.all()) {
+      await expect(card.locator("dt")).toHaveText(["Result", "Scope", "Caveat"]);
+    }
+    const stereo = evidence.filter({ hasText: "0.156 m" });
+    await expect(stereo.locator("dd").last()).toHaveText("Settings selected on the same EuRoC sequences.");
+  }
+});
+
 test("topic filters preserve selected work and support keyboard activation", async ({ page, baseURL }) => {
   await page.goto(projectPath(baseURL));
   const visible = page.locator("[data-project-card]:visible");

@@ -15,6 +15,19 @@ nav_order: 1
 <div class="projects portfolio-projects" data-project-portfolio>
   <header class="editorial-page-heading"><p class="edition-label">Selected projects / Full collection</p><h1>Selected <em>work.</em></h1><div class="work-page-deck"><p>Six projects in perception, state estimation, robot learning, and autonomy. Each one includes the implementation, evaluation, and what I learned.</p><a class="text-action" href="#all-projects">Browse all {{ portfolio_projects.size }} projects <span aria-hidden="true">↓</span></a></div></header>
 
+  <nav class="portfolio-lenses" aria-labelledby="project-lenses-title">
+    <h2 id="project-lenses-title" class="edition-label">Browse by interest</h2>
+    <ul class="portfolio-lens-list">
+      {% for lens in site.data.project_lenses %}
+      <li>
+        <a data-project-lens="{{ lens.id }}" href="{{ '/work/' | relative_url }}?lens={{ lens.id }}#all-projects" aria-controls="project-library-grid">{{ lens.label }} <span aria-hidden="true">↘</span></a>
+        <p>{{ lens.summary }}</p>
+        {% if lens.evidence_url %}<a class="portfolio-lens-evidence" href="{{ lens.evidence_url | relative_url }}">{{ lens.evidence_label }} <span aria-hidden="true">↗</span></a>{% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+  </nav>
+
   <section class="portfolio-featured" aria-labelledby="selected-projects">
     <div class="portfolio-section-heading">
       <div>
@@ -34,8 +47,11 @@ nav_order: 1
         <div class="portfolio-featured-body">
           <p class="portfolio-project-area"><span>{{ forloop.index | prepend: '0' }} /</span> {{ project.featured_area }}</p>
           <h3 id="featured-{{ project.slug }}"><a href="{{ project.url | relative_url }}">{{ project.title }}</a></h3>
-          <p class="portfolio-evidence">{{ project.card_result | default: project.highlight | escape }}</p>
-          {% if project.card_conditions %}<p class="portfolio-evidence-conditions">{{ project.card_conditions | escape }}</p>{% endif %}
+          <dl class="project-card-evidence">
+            <div class="project-card-result"><dt>Result</dt><dd>{{ project.card_result | default: project.highlight | escape }}</dd></div>
+            {% if project.card_scope %}<div><dt>Scope</dt><dd>{{ project.card_scope | escape }}</dd></div>{% endif %}
+            {% if project.card_caveat %}<div><dt>Caveat</dt><dd>{{ project.card_caveat | escape }}</dd></div>{% endif %}
+          </dl>
           <p>{{ project.featured_summary }}</p>
           <p class="card-tech-stack">{{ project.card_stack | escape }}</p>
         {% if preview.video %}<button type="button" class="card-preview-toggle" data-video-toggle aria-pressed="false" aria-label="Play preview: {{ project.title | escape }}" hidden>Play preview</button>{% elsif preview.animation %}<button type="button" class="card-preview-toggle" data-preview-toggle aria-pressed="false" aria-label="Play workflow preview: {{ project.title | escape }}" hidden>Play workflow</button>{% endif %}
@@ -59,6 +75,7 @@ nav_order: 1
       <p>{{ portfolio_projects.size }} projects across perception, learning, vision, and robotics.</p>
     </div>
     <div class="portfolio-controls" data-project-controls hidden>
+      <div class="portfolio-active-lens" data-active-lens-row hidden><p>Lens: <strong data-active-lens></strong></p><button type="button" class="portfolio-filter" data-project-lens-clear>Clear lens</button></div>
       <div class="portfolio-filters" role="group" aria-label="Filter projects by topic">
         <button type="button" class="portfolio-filter" data-project-topic="all" aria-pressed="true" aria-controls="project-library-grid">All work</button>
         {% for topic in site.data.project_topics %}
@@ -75,7 +92,7 @@ nav_order: 1
     <div class="portfolio-library-grid" id="project-library-grid">
       {% for project in portfolio_projects %}
       {% assign preview = site.data.project_previews[project.slug] %}
-      <article class="portfolio-library-card" data-project-card data-topics="{{ project.topics | join: ' ' | escape }}" data-search="{{ project.title | append: ' ' | append: project.description | append: ' ' | append: project.skills | append: ' ' | append: project.category | escape }}" aria-labelledby="library-{{ project.slug }}">
+      <article class="portfolio-library-card" data-project-card="{{ project.slug }}" data-topics="{{ project.topics | join: ' ' | escape }}" data-search="{{ project.title | append: ' ' | append: project.description | append: ' ' | append: project.skills | append: ' ' | append: project.category | escape }}" aria-labelledby="library-{{ project.slug }}">
         <a class="portfolio-library-media" href="{{ project.url | relative_url }}" aria-label="Read the {{ project.title | escape }} case study">
           <img src="{{ preview.poster | default: project.img | relative_url }}" data-preview-poster="{{ preview.poster | default: project.img | relative_url }}" data-preview-source="{{ preview.animation | default: project.img | relative_url }}" alt="{{ preview.alt | default: project.media_alt | escape }}" loading="lazy" width="{{ preview.width | default: project.media_width }}" height="{{ preview.height | default: project.media_height }}">
         </a>
@@ -94,14 +111,16 @@ nav_order: 1
       {% endfor %}
     </div>
     <div class="portfolio-empty" data-project-empty hidden>
-      <p>No projects match this search and topic.</p>
+      <p data-project-empty-message>No projects match this search and topic.</p>
       <button type="button" class="portfolio-filter" data-project-reset>Show all projects</button>
     </div>
 
   </section>
 </div>
 
-<script src="{{ '/assets/js/portfolio-projects.js' | relative_url }}" defer></script>
+<script type="application/json" id="project-lens-data">{{ site.data.project_lenses | jsonify }}</script>
+
+<script src="{{ '/assets/js/portfolio-projects.js' | relative_url }}?v=lenses-1" defer></script>
 
 <script src="{{ "/assets/js/project-previews.js" | relative_url }}?v=preview-cue-1" defer></script>
 
