@@ -21,6 +21,47 @@
 .work-page-deck .text-action {
   flex-shrink: 0;
 }
+.portfolio-lenses {
+  margin: 32px 0 42px;
+}
+.portfolio-lenses .edition-label {
+  margin: 0 0 12px;
+}
+.portfolio-lens-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.portfolio-lens-list li {
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--global-divider-color);
+}
+.portfolio-lens-list [data-project-lens] {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--brand-heading);
+}
+.portfolio-lens-list [data-project-lens]:hover,
+.portfolio-lens-list [aria-current="true"] {
+  color: var(--global-theme-color);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.portfolio-lens-list p {
+  margin: 5px 0 0;
+  color: var(--portfolio-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.portfolio-lens-evidence {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 12px;
+}
 .portfolio-section-heading {
   display: flex;
   justify-content: space-between;
@@ -116,12 +157,6 @@
   line-height: 1.75;
   margin: 0 0 14px;
 }
-.portfolio-featured-body .portfolio-evidence {
-  color: var(--brand-amethyst-text);
-  font-size: 13px !important;
-  border-left: 1px solid var(--brand-amethyst);
-  padding-left: 14px;
-}
 .portfolio-project-links {
   display: flex;
   align-items: center;
@@ -158,6 +193,21 @@
 }
 .portfolio-controls {
   margin: 0 0 32px;
+}
+.portfolio-active-lens {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 16px;
+  margin-bottom: 8px;
+  font-size: 13px;
+}
+.portfolio-active-lens p {
+  margin: 0;
+}
+.portfolio-active-lens button {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .portfolio-filters {
   display: flex;
@@ -276,6 +326,10 @@
   }
 }
 @media (max-width: 560px) {
+  .portfolio-lens-list {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
   .portfolio-featured-grid,
   .portfolio-library-grid {
     grid-template-columns: 1fr;
@@ -317,9 +371,4 @@
 }
 .portfolio-projects .preview-caption {
   margin-bottom: 0;
-}
-.portfolio-featured-body .portfolio-evidence-conditions {
-  color: var(--portfolio-muted);
-  font-size: 12px !important;
-  line-height: 1.8;
 }
