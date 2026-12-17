@@ -61,9 +61,17 @@ test("new learning projects are searchable and link to their demos", async ({ pa
 
   await search.fill("okami-rl");
   await expect(result).toHaveCount(1);
-  await expect(result.getByRole("button", { name: /Play preview/ })).toHaveCount(0);
+  await result.getByRole("button", { name: /Play preview/ }).click();
+  await expect(result.locator("img")).toHaveAttribute("src", /\/previews\/okami-rl-yamauchi\.webp$/);
   await result.getByRole("link", { name: /^Demo/ }).click();
   await expect(page.locator("#project-demo")).toHaveText("Recorded fights");
+  const preview = page.getByRole("article", { name: "Leader Yamauchi gameplay preview" });
+  const toggle = preview.getByRole("button", { name: /preview: Leader Yamauchi/ });
+  await expect(preview.locator("img")).toHaveAttribute("src", /\/covers\/okami-rl-yamauchi\.webp$/);
+  await toggle.click();
+  await expect(preview.locator("img")).toHaveAttribute("src", /\/previews\/okami-rl-yamauchi\.webp$/);
+  await toggle.click();
+  await expect(preview.locator("img")).toHaveAttribute("src", /\/covers\/okami-rl-yamauchi\.webp$/);
 });
 
 test("the complete collection remains available without JavaScript", async ({ browser, baseURL }) => {

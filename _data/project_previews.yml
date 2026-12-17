@@ -54,8 +54,9 @@ occupancy-world-model:
   poster: /assets/projects/covers/occupancy-world-model.webp
   width: 560
 okami-rl:
-  poster: /assets/projects/okami-rl-training.png
-  label: Learning curves · Yamauchi two-life training
+  animation: /assets/projects/previews/okami-rl-yamauchi.webp
+  poster: /assets/projects/covers/okami-rl-yamauchi.webp
+  label: Sekiro gameplay · Leader Yamauchi
 orientation-filters:
   poster: /assets/projects/posters/orientation-filters.webp
 policy-gradient-lab:
