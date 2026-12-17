@@ -53,10 +53,17 @@ occupancy-world-model:
   label: Learned forecast · saved evaluation output
   poster: /assets/projects/covers/occupancy-world-model.webp
   width: 560
+okami-rl:
+  poster: /assets/projects/okami-rl-training.png
+  label: Learning curves · Yamauchi two-life training
 orientation-filters:
   poster: /assets/projects/posters/orientation-filters.webp
 policy-gradient-lab:
   poster: /assets/projects/posters/policy-gradient-lab.webp
+rovesciata:
+  animation: /assets/projects/previews/rovesciata.webp
+  poster: /assets/projects/covers/rovesciata.webp
+  label: Blender render · simulated bicycle kick
 stereo-vio:
   video: /assets/video/previews/stereo-vio.mp4
   alt: Tracked camera features from the recorded EuRoC MH_05 estimator run.

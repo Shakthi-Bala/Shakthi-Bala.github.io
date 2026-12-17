@@ -12,6 +12,11 @@ Most geometric-vision previews use an 800x600 canvas; NeRF uses a 480x480 render
 
 Runs the source B-spline generator on waypoints (0,0,0), (1,0.45,0.2), (2,0,0.1), (3,-0.45,0.3), (4,0,0.2). Uses 120 trajectory samples; displays 32 frames at 160 ms each. Not a flight or perception recording.
 
+## Rovesciata and Okami-RL
+
+- **Rovesciata:** The case study hosts the [56-second Blender render](https://github.com/Shakthi-Bala/rovesciata/blob/d924063af0bad61db8d675048c0f4c77e711a29a/docs/media/full_move.mp4) with fast-start metadata. The cover is the frame at 37 s; the library preview uses seconds 33–41 at 640×360 and 10 fps. These are simulated robot rollouts, not footage from the original match.
+- **Okami-RL:** The [Yamauchi training chart](https://github.com/Shakthi-Bala/Okami-RL/blob/4bc225fd8f20f70c2aef561a4a46048fad3f38d1/docs/media/two_life_training.png) is copied unchanged. Gameplay videos are linked from the source repository, not rehosted.
+
 ## deep-vio-flight.mp4
 
 **Type:** Blender render of one held-out synthetic v3 test flight (the median-error sequence), not physical flight footage.
