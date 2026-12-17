@@ -12,6 +12,12 @@ Most geometric-vision previews use an 800x600 canvas; NeRF uses a 480x480 render
 
 Runs the source B-spline generator on waypoints (0,0,0), (1,0.45,0.2), (2,0,0.1), (3,-0.45,0.3), (4,0,0.2). Uses 120 trajectory samples; displays 32 frames at 160 ms each. Not a flight or perception recording.
 
+## deep-vio-flight.mp4
+
+**Type:** Blender render of one held-out synthetic v3 test flight (the median-error sequence), not physical flight footage.
+
+[Source MP4 at the inspected revision](https://github.com/Shakthi-Bala/Deep_vio/blob/f7ea5d576f805e0163c33844788b1ae4fb044601/docs/assets/deepvio_flight_cinematic.mp4). The case study embeds the full 24 s render as 1280×720 H.264. The featured cards use seconds 7–15 at 640×360 and 24 fps; the library's animated WebP uses the same excerpt at 480×270 and 8 fps. The 960×540 poster is the frame at 11 s. No crops or new overlays are applied.
+
 ## deep-vio-trajectories.gif
 
 **Type:** Saved evaluation-figure sequence.

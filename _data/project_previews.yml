@@ -13,14 +13,13 @@ classical-sfm:
 deep-homography:
   poster: /assets/projects/posters/deep-homography.webp
 deep-vio:
-  video: /assets/video/previews/deep-vio.mp4
-  alt: Top-down ground-truth and model trajectories from the saved synthetic-sequence
-    evaluation.
-  animation: /assets/projects/previews/deep-vio.webp
-  height: 615
-  label: Trajectory comparisons · saved evaluation figures
-  poster: /assets/projects/covers/deep-vio.webp
-  width: 860
+  video: /assets/video/previews/deep-vio-flight.mp4
+  alt: Blender-rendered drone flight with ground-truth, camera-plus-IMU, and camera-only trajectory trails.
+  animation: /assets/projects/previews/deep-vio-flight.webp
+  height: 540
+  label: Blender render · held-out synthetic test flight
+  poster: /assets/projects/covers/deep-vio-flight.webp
+  width: 960
 devresearchflow:
   animation: /assets/projects/devresearchflow-repository-workflow.gif
   alt: DevResearchFlow repository diagram showing define, build, and evaluate stages with three review gates.
