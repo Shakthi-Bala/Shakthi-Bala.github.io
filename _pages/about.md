@@ -9,60 +9,31 @@ permalink: /
   <section class="home-hero" aria-labelledby="home-title">
     <div class="home-identity">
       <p class="edition-label"><span class="edition-dot" aria-hidden="true"></span> Robotics / Worcester Polytechnic Institute</p>
-      <h1 id="home-title">Shakthibala<br><em>Sivagami</em><br><em>Balamurugan.</em></h1>
+      <h1 id="home-title">Shakthibala<br><em>Sivagami</em><br class="home-name-break"> <em>Balamurugan.</em></h1>
       <p class="home-deck">I work on how robots see their surroundings, estimate motion, and learn from observations.</p>
-      <p class="home-role-statement">{{ site.data.career_interests.home_statement }}</p>
-
+    </div>
+    <section class="home-flight" aria-labelledby="home-flight-title">
+      <p class="edition-label"><span class="edition-dot" aria-hidden="true"></span> Flight test / PeAR Lab</p>
+      <h2 id="home-flight-title">A 148&nbsp;g flapping-wing drone, flying in the dark.</h2>
+      <figure class="home-flight-media">
+        <video controls playsinline preload="metadata" width="1280" height="720" poster="{{ '/assets/projects/posters/flapper-flight.webp' | relative_url }}" aria-label="Flapping-wing drone taking off and flying across a dark lab">
+          <source src="{{ '/assets/video/flapper-flight.webm' | relative_url }}" type="video/webm">
+          <source src="{{ '/assets/video/flapper-flight.mp4' | relative_url }}" type="video/mp4">
+          <a href="{{ '/assets/video/flapper-flight.mp4' | relative_url }}">Watch the flight video</a>
+        </video>
+        <figcaption><span>Lab flight test · Work in progress</span><a href="{{ '/assets/video/flapper-flight.mp4' | relative_url }}">View full size <span aria-hidden="true">↗</span></a></figcaption>
+      </figure>
+      <p class="home-flight-detail">I designed the 24&nbsp;g thermal&ndash;ultrasound sensing package and the depth model that runs onboard at 18&nbsp;Hz on a Raspberry Pi Zero&nbsp;2W.</p>
+    </section>
+    <div class="home-links">
       <div class="editorial-actions">
         <a class="text-action" href="#selected-work">Selected work <span aria-hidden="true">↘</span></a>
         <a href="#home-research">Research questions <span aria-hidden="true">↓</span></a>
         <a href="mailto:shakthibala2004@gmail.com">Email me <span aria-hidden="true">↗</span></a>
       </div>
-      <p class="home-context">Robotics graduate student at WPI.<br><a href="{{ '/about/' | relative_url }}#experience-pear-lab">Student researcher · PeAR Lab <span aria-hidden="true">↗</span></a></p>
-      <div class="career-availability" aria-label="Availability"><p><strong>{{ site.data.career_interests.availability.seeking }}</strong></p><p>Expected graduation: {{ site.data.career_interests.availability.graduation }}{% if site.data.career_interests.availability.start != empty %}<br>{{ site.data.career_interests.availability.start }}{% endif %}</p></div>
+      <p class="home-context"><a href="{{ '/about/' | relative_url }}#experience-pear-lab">Student researcher · PeAR Lab <span aria-hidden="true">↗</span></a></p>
     </div>
-    <figure class="hero-experiment" data-video-scope>
-      <svg class="hero-traces" viewBox="0 0 600 140" fill="none" aria-hidden="true" focusable="false">
-        <path class="hero-trace-path" d="M205 118L284 99L355 91L423 57L490 39L565 47"/>
-        <path class="hero-trace-guide" d="M275 99H293M284 90V108M414 57H432M423 48V66"/>
-        <g class="hero-trace-points"><circle cx="284" cy="99" r="2.5"/><circle cx="355" cy="91" r="2.5"/><circle cx="423" cy="57" r="2.5"/><circle cx="490" cy="39" r="2.5"/></g>
-      </svg>
-      <div class="experiment-caption"><span>Current research</span><span>Thesis / In progress</span></div>
-      <a class="hero-preview-media" data-video-hover href="{{ '/assets/video/thesis-preview.mp4' | relative_url }}" aria-label="Watch ongoing thesis video at full size">
-        <img src="{{ '/assets/projects/posters/thesis-preview.webp' | relative_url }}" alt="Video still from ongoing thesis work" width="960" height="540" fetchpriority="high">
-        <video class="card-preview-video" data-card-video data-video-src="{{ '/assets/video/thesis-preview.mp4' | relative_url }}" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" hidden></video>
-        <span class="preview-cue" data-preview-cue aria-hidden="true" hidden><span>▶</span> Preview</span>
-      </a>
-      <figcaption>
-        <span>Ongoing thesis work</span>
-        <button type="button" class="card-preview-toggle" data-video-toggle aria-pressed="false" aria-label="Play preview: Ongoing thesis work" hidden>Play preview</button>
-        <a href="{{ '/assets/video/thesis-preview.mp4' | relative_url }}">View full size <span aria-hidden="true">↗</span></a>
-      </figcaption>
-      <p class="preview-caption">Work in progress · Unpublished</p>
-    </figure>
-
   </section>
-
-  <section class="home-flight" aria-labelledby="home-flight-title">
-    <div class="home-flight-text">
-      <p class="edition-label"><span class="edition-dot" aria-hidden="true"></span> Flight test / PeAR Lab</p>
-      <h2 id="home-flight-title">A 148&nbsp;g flapping-wing drone, flying in the dark.</h2>
-      <p>I designed its 24&nbsp;g thermal&ndash;ultrasound sensing package for flight in smoke, snow and darkness, and the fusion depth model that runs onboard at 18&nbsp;Hz on a Raspberry Pi Zero&nbsp;2W.</p>
-      <a class="text-action" href="{{ '/about/' | relative_url }}#experience-pear-lab">PeAR Lab research <span aria-hidden="true">↗</span></a>
-    </div>
-    <figure class="home-flight-media">
-      <video data-flight-video autoplay muted loop playsinline preload="metadata" width="1280" height="720" poster="{{ '/assets/projects/posters/flapper-flight.webp' | relative_url }}" aria-label="Flapping-wing drone taking off and flying across a dark lab">
-        <source src="{{ '/assets/video/flapper-flight.webm' | relative_url }}" type="video/webm">
-        <source src="{{ '/assets/video/flapper-flight.mp4' | relative_url }}" type="video/mp4">
-      </video>
-      <figcaption><span>Lab flight test · Work in progress</span><a href="{{ '/assets/video/flapper-flight.mp4' | relative_url }}">View full size <span aria-hidden="true">↗</span></a></figcaption>
-    </figure>
-  </section>
-  <script>
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      document.querySelectorAll("[data-flight-video]").forEach(function (v) { v.removeAttribute("autoplay"); v.pause(); v.controls = true; });
-    }
-  </script>
 
   <section class="home-work" aria-labelledby="selected-work">
     <div class="editorial-section-heading"><h2 id="selected-work">Selected work<span class="section-count"> / 06</span></h2><a href="{{ '/work/' | relative_url }}">All projects <span aria-hidden="true">↗</span></a></div>
@@ -81,6 +52,21 @@ permalink: /
       </article>
       {% endfor %}
     </div>
+  </section>
+
+  <section class="home-thesis" aria-labelledby="home-thesis-title">
+    <div>
+      <p class="edition-label">Current research / PeAR Lab</p>
+      <h2 id="home-thesis-title">Thesis preview</h2>
+      <p>A preview of my ongoing, unpublished thesis work at PeAR Lab.</p>
+      <a class="text-action" href="{{ '/projects/coded-aperture-thesis/' | relative_url }}">Thesis project <span aria-hidden="true">↗</span></a>
+    </div>
+    <figure class="home-thesis-media">
+      <video controls playsinline preload="none" width="1920" height="1080" poster="{{ '/assets/projects/posters/thesis-preview.webp' | relative_url }}" aria-label="Preview of ongoing thesis work">
+        <source src="{{ '/assets/video/thesis-preview.mp4' | relative_url }}" type="video/mp4">
+        <a href="{{ '/assets/video/thesis-preview.mp4' | relative_url }}">Watch the thesis preview</a>
+      </video>
+    </figure>
   </section>
 
   <section class="home-research" aria-labelledby="home-research">

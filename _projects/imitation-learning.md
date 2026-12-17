@@ -5,7 +5,7 @@ description: Action-chunking policies for Push-T, zero-shot transfer to a simula
 img: assets/projects/imitation-ur5e.gif
 importance: 5
 category: Robot Learning & Manipulation
-featured: true
+featured: false
 github: https://github.com/Shakthi-Bala/imitation_learning_agent
 skills: Python · PyTorch · Flow Matching · Action Chunking · PPO · MuJoCo · Inverse Kinematics
 highlight: 2D-to-UR5e transfer; PPO reduces clear failures from 11.4% to 6.4%
@@ -14,12 +14,6 @@ media_width: 800
 media_height: 343
 portfolio: true
 topics: [learning, manipulation]
-featured_order: 4
-featured_area: Robot learning & manipulation
-card_stack: "PyTorch · MuJoCo · Flow matching · PPO"
-featured_summary: Action-chunking policies transferred from 2D demonstrations to a simulated UR5e, with paired fine-tuning evaluations.
-card_result: "PPO cut low-coverage failures by 44% (11.4% → 6.4%)."
-card_conditions: "500 matched simulated UR5e starts; failure means goal coverage below 0.3. Observed full-solve rates remained similar (14.8% → 16.0%)."
 ---
 
 Action-chunking policies trained on 2D demonstrations, transferred to a simulated UR5e, and fine-tuned with PPO.

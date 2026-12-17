@@ -62,6 +62,7 @@ orientation-filters:
 policy-gradient-lab:
   poster: /assets/projects/posters/policy-gradient-lab.webp
 rovesciata:
+  video: /assets/video/previews/rovesciata.mp4
   animation: /assets/projects/previews/rovesciata.webp
   poster: /assets/projects/covers/rovesciata.webp
   label: Blender render · simulated bicycle kick

@@ -1,6 +1,6 @@
 const { test, expect } = require("@playwright/test");
 
-const selected = ["stereo-vio", "swarm-drone-show", "occupancy-world-model", "imitation-learning", "deep-vio", "gap-navigation"];
+const selected = ["stereo-vio", "swarm-drone-show", "occupancy-world-model", "rovesciata", "deep-vio", "gap-navigation"];
 const libraryCount = 26;
 const projectPath = (baseURL) => `${baseURL.replace(/\/$/, "")}/work/`;
 
@@ -11,6 +11,8 @@ test("selected work contains exactly the six chosen projects", async ({ page, ba
   const links = await featured.locator("h3 a").evaluateAll((items) => items.map((item) => item.getAttribute("href")));
   expect(links.map((link) => link.split("/").filter(Boolean).pop())).toEqual(selected);
   await expect(page.locator("[data-project-card]")).toHaveCount(libraryCount);
+  await expect(page.locator("#library-imitation-learning")).toBeVisible();
+  await expect(page.locator("#library-okami-rl")).toBeVisible();
 });
 
 test("topic filters preserve selected work and support keyboard activation", async ({ page, baseURL }) => {
@@ -238,8 +240,17 @@ test("home presents the six real projects with locally hosted type and still pre
   expect(images.every((path) => path.includes("/assets/projects/covers/"))).toBe(true);
   await page.evaluate(() => document.fonts.ready);
   expect(await page.evaluate(() => document.fonts.check('16px "DM Sans"') && document.fonts.check('italic 16px "Instrument Serif"'))).toBe(true);
-  await expect(page.locator(".hero-experiment img")).toHaveJSProperty("complete", true);
-  expect(await page.locator(".hero-experiment img").evaluate((image) => image.naturalWidth)).toBeGreaterThan(0);
+  const flight = page.locator(".home-hero video");
+  await expect(flight).toHaveAttribute("poster", /\/flapper-flight\.webp$/);
+  await expect(flight).toHaveAttribute("controls", "");
+  await expect(flight).toHaveJSProperty("paused", true);
+  await expect(flight).toBeInViewport({ ratio: 0.2 });
+  await expect(page.locator(".home-thesis video")).toHaveAttribute("poster", /\/thesis-preview\.webp$/);
+  expect(
+    await projects
+      .last()
+      .evaluate((project) => Boolean(project.compareDocumentPosition(document.querySelector(".home-thesis")) & Node.DOCUMENT_POSITION_FOLLOWING))
+  ).toBe(true);
 });
 
 test("photography preserves framing and supports keyboard viewing", async ({ page, baseURL }) => {
@@ -291,9 +302,9 @@ test("photographs remain accessible without JavaScript", async ({ browser, baseU
   await context.close();
 });
 
-test("home states career interests and directly exposes evidence-linked research questions", async ({ page, baseURL }) => {
+test("home leads with the work and links to evidence-backed research questions", async ({ page, baseURL }) => {
   await page.goto(baseURL, { waitUntil: "domcontentloaded" });
-  await expect(page.locator(".home-role-statement")).toContainText("perception, state estimation, and robot learning");
+  await expect(page.locator(".home-identity")).not.toContainText(/seeking|internships|full-time/i);
   const questions = page.locator(".home-question");
   await expect(questions).toHaveCount(3);
   for (const link of await questions.locator("a").all()) {
@@ -326,37 +337,20 @@ test("new project recordings use accessible native controls and downloadable evi
   expect(await response.text()).toContain("12 records; 0 errors");
 });
 
-test("DevResearchFlow workflow animates on hover or explicit playback while the demo stays linked", async ({ page, baseURL, isMobile }) => {
+test("featured Rovesciata plays on demand and links to the full replay", async ({ page, baseURL }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
   for (const route of ["/", "/work/"]) {
-    await page.emulateMedia({ reducedMotion: "no-preference" });
     await page.goto(`${baseURL.replace(/\/$/, "")}${route}`, { waitUntil: "domcontentloaded" });
-    const card = page.locator(route === "/" ? ".home-work-item" : ".portfolio-featured-card").filter({ hasText: "DevResearchFlow" });
-    const image = card.locator("img");
-    const button = card.locator("[data-preview-toggle]");
-    const poster = await image.getAttribute("data-preview-poster");
-    const animation = await image.getAttribute("data-preview-source");
-    const cue = card.locator("[data-preview-cue]");
-    await expect(cue).toHaveCSS("opacity", "1");
-    await expect(image).toHaveAttribute("src", poster);
-    await expect(card.locator("video")).toHaveCount(0);
-    await expect(card.getByRole("link", { name: /^Demo/ })).toHaveAttribute("href", "/projects/devresearchflow/#project-demo");
-    if (isMobile) await button.click();
-    else await card.locator("[data-preview-hover]").hover();
-    await expect(image).toHaveAttribute("src", animation);
-    await expect(cue).toHaveCSS("opacity", "0");
-    await expect(button).toHaveAttribute("aria-pressed", "true");
-    if (isMobile) await button.click();
-    else await page.mouse.move(0, 0);
-    await expect(image).toHaveAttribute("src", poster);
-    await expect(cue).toHaveCSS("opacity", "1");
-    await page.emulateMedia({ reducedMotion: "reduce" });
-    if (!isMobile) {
-      await card.locator("[data-preview-hover]").hover();
-      await expect(image).toHaveAttribute("src", poster);
-    }
-    await button.focus();
-    await page.keyboard.press("Enter");
-    await expect(image).toHaveAttribute("src", animation);
+    const card = page.locator(route === "/" ? ".home-work-item" : ".portfolio-featured-card").filter({ hasText: "Rovesciata" });
+    const video = card.locator("video");
+    const button = card.getByRole("button", { name: /Play preview/ });
+    expect(await video.getAttribute("src")).toBeNull();
+    await expect(card.getByRole("link", { name: /^Demo/ })).toHaveAttribute("href", /\/projects\/rovesciata\/#project-demo$/);
+    await button.click();
+    await expect(video).toHaveAttribute("src", /\/video\/previews\/rovesciata\.mp4$/);
+    await expect(video).toHaveJSProperty("paused", false);
+    await card.getByRole("button", { name: /Pause preview/ }).click();
+    await expect(video).toBeHidden();
   }
 });
 

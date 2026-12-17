@@ -7,6 +7,8 @@ nav: true
 nav_order: 6
 ---
 
+<p>Expected graduation: {{ site.data.career_interests.availability.graduation }} · Open to {{ site.data.career_interests.availability.seeking | downcase }}.</p>
+
 <p>
   <a href="{{ '/assets/pdf/Shakthibala_Perception_Resume.pdf' | relative_url }}" download="Shakthibala_Perception_Resume.pdf" style="display:inline-block;padding:0.5rem 1.1rem;border:1px solid currentColor;border-radius:0.4rem;font-weight:600;text-decoration:none;">Download resume (PDF)</a>
 </p>

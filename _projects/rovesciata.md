@@ -5,7 +5,7 @@ description: A Unitree G1 learns Ronaldo’s 2018 overhead kick from a broadcast
 img: assets/projects/covers/rovesciata.webp
 importance: 1
 category: Humanoid Robotics & Reinforcement Learning
-featured: false
+featured: true
 github: https://github.com/Shakthi-Bala/rovesciata
 skills: Python · PyTorch · PPO · Unitree G1 · GVHMR · GMR · MuJoCo Warp · Blender
 media_alt: A simulated Unitree G1 upside down in midair as it kicks a football in a Blender stadium replay
@@ -13,6 +13,12 @@ media_width: 960
 media_height: 540
 portfolio: true
 topics: [learning, vision, other-robotics]
+featured_order: 4
+featured_area: Vision & humanoid learning
+featured_summary: Reconstruct a bicycle kick from one broadcast camera, retarget it to Unitree G1, and train the motion with PPO.
+card_stack: "GVHMR · GMR · PPO · MuJoCo Warp"
+card_result: "The learned kick scored in 87.1% of 256 simulated trials."
+card_conditions: "Single-kick benchmark; the final policy scored on 48% of recorded crosses in a separate test. No hardware trials."
 demo_anchor: project-demo
 ---
 
