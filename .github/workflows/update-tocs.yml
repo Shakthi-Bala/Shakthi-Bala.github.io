@@ -9,6 +9,7 @@ on:
     paths:
       - "*.md"
       - "docs/*.md"
+      - ".github/workflows/update-tocs.yml"
   workflow_dispatch:
 
 permissions:
@@ -21,56 +22,59 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          fetch-depth: 0 # OR "2" -> To retrieve the preceding commit.
+          fetch-depth: 0
 
       - uses: actions/setup-node@v7
 
-      - name: Get changed files
-        id: changed-files
-        uses: tj-actions/changed-files@ed68ef82c095e0d48ec87eccea555d944a631a4c # v46
-        with:
-          files: |
-            ./*.md
-            docs/*.md
-
-      - name: Updated toc on all markdown changed files
+      - name: Update marked tables of contents
+        id: tocs
         env:
-          ALL_CHANGED_FILES: ${{ steps.changed-files.outputs.all_changed_files }}
+          BEFORE_SHA: ${{ github.event.before }}
+          GH_TOC_TOKEN: ${{ github.token }}
+        shell: bash
         run: |
-          curl https://raw.githubusercontent.com/george-gca/github-markdown-toc/main/gh-md-toc -o gh-md-toc
-          chmod a+x gh-md-toc
-          for file in ${ALL_CHANGED_FILES}; do
-            # Check if the file is a markdown file
-            if [[ "$file" != *.md ]]; then
-              continue
+          work=$(mktemp -d)
+          trap 'rm -rf "$work"' EXIT
+          paths=(':(glob)*.md' ':(glob)docs/*.md')
+          if [[ -z "$BEFORE_SHA" || "$BEFORE_SHA" =~ ^0+$ ]]; then
+            git ls-files -z -- "${paths[@]}" > "$work/files"
+          else
+            git diff --name-only --diff-filter=ACMR -z "$BEFORE_SHA" HEAD -- "${paths[@]}" > "$work/files"
+          fi
+
+          # Skip unmarked documents before downloading the generator or calling GitHub's Markdown API.
+          files=()
+          while IFS= read -r -d '' file; do
+            if [[ -f "$file" ]] && grep -Fxq '<!--ts-->' "$file" && grep -Fxq '<!--te-->' "$file"; then
+              files+=("./$file")
             fi
-            ./gh-md-toc --indent 2 --insert --no-backup --hide-footer $file
-          done
-          rm gh-md-toc
+          done < "$work/files"
+          if (( ${#files[@]} == 0 )); then
+            echo 'No changed Markdown files with TOC markers.'
+            exit 0
+          fi
 
-      # gh-md-toc and Prettier disagree about escaping in link text: the TOC
-      # generator emits `_config.yml` where Prettier requires `\_config.yml`.
-      # Without this step the auto-commit lands unformatted and prettier.yml
-      # immediately goes red on main. Prettier gets the last word.
-      - name: Normalize TOC formatting 🎨
-        env:
-          ALL_CHANGED_FILES: ${{ steps.changed-files.outputs.all_changed_files }}
-        run: |
-          # `npm ci` installs from the lockfile and does not touch package.json or
-          # package-lock.json. `npm install --save-dev` would rewrite the caret
-          # ranges to exact pins and upgrade them, and because the auto-commit step
-          # below sets no file_pattern (default `.`), those dependency changes would
-          # be committed to main under the message "Auto update markdown TOC".
+          curl --fail --silent --show-error --location --retry 3 --max-time 30 \
+            https://raw.githubusercontent.com/george-gca/github-markdown-toc/e9e9197682f98d98d22ea6f1ae39afd95a054481/gh-md-toc \
+            -o "$work/gh-md-toc"
+          for file in "${files[@]}"; do
+            bash "$work/gh-md-toc" --indent 2 --insert --no-backup --hide-footer "$file"
+            # The generator can exit successfully even if the API returned no headings.
+            if ! sed -n '/^<!--ts-->$/,/^<!--te-->$/p' "$file" | grep -E '^[[:space:]]*- \[.+\]\(#' > /dev/null; then
+              echo "No TOC entries generated for $file" >&2
+              exit 1
+            fi
+          done
+
+          # The generator and Prettier differ on escaping in TOC link text.
           npm ci
-          for file in ${ALL_CHANGED_FILES}; do
-            if [[ "$file" != *.md ]]; then
-              continue
-            fi
-            npx prettier --write "$file"
-          done
+          npx --no-install prettier --write "${files[@]}"
+          if ! git diff --quiet -- "${files[@]}"; then
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Commit changes
-        if: steps.changed-files.outputs.any_changed == 'true'
+        if: steps.tocs.outputs.changed == 'true'
         uses: stefanzweifel/git-auto-commit-action@v5.0.1
         with:
           commit_message: Auto update markdown TOC
